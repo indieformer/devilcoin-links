@@ -65,10 +65,9 @@
 
   .link-primary{background:linear-gradient(135deg,var(--gold) 0%,var(--gold-bright) 100%);border-color:rgba(255,201,94,0.5);box-shadow:0 6px 22px rgba(227,174,63,0.32);}
   .link-primary .link-title{color:#160404;font-weight:700;}
-  .link-primary .link-sub{color:rgba(22,4,4,0.72);}
+  .link-primary .link-sub{color:rgba(22,4,4,0.90);}
   .link-primary .link-arrow{color:rgba(22,4,4,0.8);}
   .link-primary:hover{background:linear-gradient(135deg,var(--gold-bright) 0%,var(--blood-bright) 100%);border-color:var(--blood-bright);box-shadow:0 12px 32px rgba(243,90,75,0.45);}
-  .link-primary:hover .link-title,.link-primary:hover .link-sub,.link-primary:hover .link-arrow{color:#FFF;}
 
   .link-discord{background:linear-gradient(135deg,#4F3FBF 0%,#6957D4 100%);border-color:rgba(150,130,255,0.4);box-shadow:0 6px 22px rgba(79,63,191,0.32);}
   .link-discord .link-title{color:#FFF;font-weight:700;}
@@ -108,6 +107,16 @@
     .hero-logo{animation:none;}
     .fade-in{animation:none;opacity:1;transform:none;}
   }
+
+  /* ── accessibility ──────────────────────────────────────── */
+  /* the logo already carries the name as alt text, so it becomes the page
+     heading; the section labels become real headings. Neither moves a pixel. */
+  h1.logo-h1 { margin: 0 auto; padding: 0; line-height: 0; font-size: inherit;
+    font-weight: inherit; letter-spacing: inherit; }
+  h2.section-label { margin-top: 0; }
+  /* nothing here had a focus ring at all, so keyboard users fell back to the
+     browser default, which on the orange cards was orange on orange */
+  :focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; border-radius: 6px; }
 </style>
 </head>
 <body>
@@ -116,21 +125,23 @@
 
   <div class="container">
 
+  <main id="main">
+
     <div class="hero fade-in" id="hero">
-      <img class="hero-logo" src="logo.png" alt="Devilcoin">
+      <h1 class="logo-h1"><img class="hero-logo" src="logo.png" alt="Devilcoin"></h1>
       <p class="hero-tagline">Win your soul back on a coin</p>
     </div>
 
     <!-- ── PLAY ── -->
     <div class="section stagger">
-      <span class="section-label fade-in">play</span>
+      <h2 class="section-label fade-in">play</h2>
       <a class="link link-primary fade-in" href="https://store.steampowered.com/app/5279430/Devilcoin/" target="_blank" rel="noopener">
         <span class="link-icon"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg></span>
         <div class="link-content">
           <span class="link-title">Wishlist on Steam</span>
           <span class="link-sub">In development, no date yet</span>
         </div>
-        <span class="link-arrow">→</span>
+        <span class="link-arrow" aria-hidden="true">→</span>
       </a>
       <a class="link fade-in" href="https://www.youtube.com/watch?v=snpgJAzptk4" target="_blank" rel="noopener">
         <span class="link-icon"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span>
@@ -138,13 +149,13 @@
           <span class="link-title">Watch the Trailer</span>
           <span class="link-sub">On YouTube</span>
         </div>
-        <span class="link-arrow">→</span>
+        <span class="link-arrow" aria-hidden="true">→</span>
       </a>
     </div>
 
     <!-- ── COMMUNITY ── -->
     <div class="section stagger">
-      <span class="section-label fade-in">join the community</span>
+      <h2 class="section-label fade-in">join the community</h2>
       <a class="link link-discord fade-in" href="https://discord.gg/jFyGBUbdwG" target="_blank" rel="noopener">
         <span class="link-icon">
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09c-.01-.02-.04-.03-.07-.03c-1.5.26-2.93.71-4.27 1.33c-.01 0-.02.01-.03.02C2.07 9.46 1.32 13.46 1.69 17.41c0 .02.01.04.03.05a17.49 17.49 0 0 0 5.27 2.65c.03.01.06 0 .07-.02c.4-.55.76-1.13 1.07-1.74c.02-.04 0-.08-.04-.09c-.57-.22-1.11-.48-1.64-.78c-.04-.02-.04-.08-.01-.11c.11-.08.22-.17.33-.25c.02-.02.05-.02.07-.01c3.44 1.57 7.15 1.57 10.55 0c.02-.01.05-.01.07.01c.11.09.22.17.33.26c.04.03.04.09-.01.11c-.52.31-1.07.56-1.64.78c-.04.01-.05.06-.04.09c.32.61.68 1.19 1.07 1.74c.03.01.06.02.09.01a17.43 17.43 0 0 0 5.28-2.65c.02-.01.03-.03.03-.05c.44-4.57-.73-8.54-3.1-12.06c-.01-.01-.02-.02-.04-.02zM8.52 15c-1.03 0-1.89-.95-1.89-2.12c0-1.17.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12c0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12c0-1.17.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12c0 1.17-.83 2.12-1.89 2.12z"/></svg>
@@ -153,17 +164,19 @@
           <span class="link-title">Join the Discord</span>
           <span class="link-sub">Dev chats and playtests</span>
         </div>
-        <span class="link-arrow">→</span>
+        <span class="link-arrow" aria-hidden="true">→</span>
       </a>
     </div>
 
     <div class="press fade-in">
       <a class="press-link" href="https://indieformer.com/devilcoin/presskit/" target="_blank" rel="noopener">Press Kit</a>
     </div>
-    <div class="footer fade-in">
+    </main>
+
+    <footer class="footer fade-in">
       Made by Smilingface in Kraków. Published by
       <a href="https://www.indieformer.com" target="_blank" rel="noopener">Indieformer</a>
-    </div>
+    </footer>
 
   </div>
 
